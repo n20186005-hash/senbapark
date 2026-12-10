@@ -1,6 +1,6 @@
 # 写真出典と利用条件
 
-サイト内の写真は外部画像ホストを参照せず、`public/images` に保存しています。すべて千波湖・千波公園を現地で撮影した実写で、Wikimedia Commons 上で CC0 1.0 として公開されている素材です。
+サイト内の写真は外部画像ホストを参照せず、`public/images` に保存しています。以下の千波湖・千波公園の写真は現地で撮影された実写で、Wikimedia Commons 上で CC0 1.0 として公開されている素材です。
 
 - `senba-hero` — Hasec「Lake-Senba-CloseView-2017091801.jpg」
   - https://commons.wikimedia.org/wiki/File:Lake-Senba-CloseView-2017091801.jpg
@@ -48,3 +48,16 @@
 - [大塚池公園](https://mitokoumon.com/facility/park/otsukaike/) · [写真](https://mitokoumon.com/content/images/2021/03/f1c9366fc41f56081a4044366395bf27-300x286.jpg)
 - [成就院池公園](https://mitokoumon.com/facility/park/jojuinikekouen/) · [写真](https://mitokoumon.com/content/images/2021/03/joujuin-300x284.jpg)
 - [百樹園](https://mitokoumon.com/facility/park/hyakujuen/) · [写真](https://mitokoumon.com/content/images/2021/03/9759ac5601ce72f97df48454a08a9c41-300x287.jpg)
+
+
+## 周辺観光の追加写真
+- `kairakuen-detail.webp` — [梅の花の向こうに見える偕楽園の好文亭](https://mitokoumon.com/content/images/2021/12/kobuntei.jpg)
+- `kodokan-detail.webp` — [梅越しに眺めた弘道館の建物](https://mitokoumon.com/content/images/2021/03/kodokan2.jpg)
+- `mitojoato-detail.webp` — [復元された水戸城大手門](https://mitokoumon.com/content/images/2021/03/mitojo_otemon.jpg)
+- `rekishikan-detail.webp` — [茨城県立歴史館にあるイチョウ並木のライトアップ](https://mitokoumon.com/content/images/2021/03/rekishikan04.jpg)
+- `tokiwajinja-detail.webp` — [常磐神社境内の義烈館](https://mitokoumon.com/content/images/2021/03/0353c541ba38a567313071959ebcd963.jpg)
+- `nanatsudokouen-detail.webp` — [七ツ洞公園の秘密の花苑](https://mitokoumon.com/content/images/2021/03/nanatsudo2.jpg)
+- `mitobotanicalpark-detail.webp` — [水戸市植物公園の温室と通路](https://mitokoumon.com/content/images/2021/03/mito_botanicalpark02.jpg)
+- `okushikaiduka-detail.webp` — [大串貝塚ふれあい公園の復元住居](https://mitokoumon.com/content/images/2021/03/kaiduka2.jpg)
+- `modernart_museum-detail.webp` — [桜の時季に千波湖側から見た茨城県近代美術館](https://mitokoumon.com/content/images/2021/03/kinbi2.jpg)
+- `arttowermito-detail.webp` — [水戸芸術館のパイプオルガン](https://mitokoumon.com/content/images/2021/03/arttowermito3.jpg)
