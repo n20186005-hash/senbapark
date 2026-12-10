@@ -1,0 +1,15 @@
+---
+import { facts } from '../data/site';
+---
+<section class="section-shell bg-[#e9f0ea]">
+  <div class="container-page">
+    <h2 class="section-title">千波公園の基本情報</h2>
+    <dl class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="surface p-5"><dt class="font-bold">所在地</dt><dd class="mt-2">{facts.address}</dd></div>
+      <div class="surface p-5"><dt class="font-bold">開園・入園料</dt><dd class="mt-2">{facts.opening}。{facts.admission}。</dd></div>
+      <div class="surface p-5"><dt class="font-bold">交通</dt><dd class="mt-2">JR水戸駅南口から湖畔まで徒歩約15分。<a class="underline" href="/access/">入口とバスの案内</a></dd></div>
+      <div class="surface p-5"><dt class="font-bold">園路・緑地の維持管理</dt><dd class="mt-2"><a class="underline" href="https://www.mito-park.net/mainpark/">一般財団法人 水戸市公園協会</a></dd></div>
+    </dl>
+    <p class="mt-5 text-sm"><a href={facts.mapsShareUrl} class="font-bold underline underline-offset-4">Google マップで千波公園の評価・クチコミを見る</a><span class="ml-2">掲載時の評価 {facts.ratingValue}（{facts.ratingCount.toLocaleString('ja-JP')}件、Google マップ・{facts.ratingSyncLabel}）</span></p>
+  </div>
+</section>

@@ -1,4 +1,5 @@
 ---
+import ParkVisitFacts from '../../components/ParkVisitFacts.astro';
 import SubpageLayout from '../../layouts/SubpageLayout.astro';
 import FaqList from '../../components/FaqList.astro';
 import { parking, verifiedDate } from '../../data/site';
@@ -52,6 +53,8 @@ const faqSchema = {
       </div>
     </div>
   </section>
+
+  <ParkVisitFacts />
 
   <section class="section-shell">
     <div class="container-page">

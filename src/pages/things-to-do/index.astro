@@ -1,4 +1,5 @@
 ---
+import ParkVisitFacts from '../../components/ParkVisitFacts.astro';
 import SubpageLayout from '../../layouts/SubpageLayout.astro';
 import FaqList from '../../components/FaqList.astro';
 
@@ -53,6 +54,8 @@ const faqSchema = {
     </div>
   </section>
 
+  <ParkVisitFacts />
+
   <section class="section-shell">
     <div class="container-page">
       <div class="mb-10"><span class="section-kicker">観光・散歩</span><h2 class="section-title">千波湖の、<br />見どころ。</h2></div>
@@ -72,20 +75,20 @@ const faqSchema = {
     <div class="container-page">
       <div class="mb-10 grid gap-6 lg:grid-cols-[1fr_.8fr] lg:items-end">
         <div><span class="section-kicker">周辺スポット</span><h2 class="section-title">一本の散歩に、<br />足してみる。</h2></div>
-        <p class="section-lead">千波湖だけで終わらせず、目的に合わせて一か所を足すのがおすすめです。</p>
+        <p class="section-lead">千波湖だけで終わらせず、目的に合わせて一か所を足すのがおすすめです。<br /><a href="/nearby/" class="underline underline-offset-4">周辺観光スポットを一覧で見る →</a></p>
       </div>
       <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {[
-          ['偕楽園', '庭園・梅・水戸の歴史', '自然と歴史を一緒に楽しむ王道。'],
+          ['偕楽園', '庭園・梅・水戸の歴史', '自然と歴史を一緒に楽しむ王道。', '/nearby/kairakuen/'],
           ['好文亭', '建築・眺望', '偕楽園内の建築。開館状況を確認して組み合わせる。'],
-          ['常磐神社', '神社・文化', '偕楽園に隣接。参拝と散策を短時間で。'],
-          ['茨城県近代美術館', '美術・室内', '天候が不安定な日にも合わせやすい。'],
+          ['常磐神社', '神社・文化', '偕楽園に隣接。参拝と散策を短時間で。', '/nearby/tokiwajinja/'],
+          ['茨城県近代美術館', '美術・室内', '天候が不安定な日にも合わせやすい。', '/nearby/modernart_museum/'],
           ['茨城県立歴史館', '歴史・庭園', '水戸と茨城の歴史を深く知りたい日に。'],
           ['水戸芸術館', '現代美術・音楽', 'まちなかへ移動して文化に触れる。'],
-        ].map(([name, tag, text]) => (
+        ].map(([name, tag, text, href]) => (
           <article class="group rounded-3xl border border-[#17312a]/12 bg-white/58 p-6">
             <span class="tag">{tag}</span>
-            <h3 class="mt-5 font-serif text-2xl text-[#17312a]">{name}</h3>
+            <h3 class="mt-5 font-serif text-2xl text-[#17312a]">{href ? <a href={href} class="underline decoration-[#17312a]/35 underline-offset-4 hover:decoration-current">{name}</a> : name}</h3>
             <p class="mt-3 text-sm text-[#62736d]">{text}</p>
           </article>
         ))}

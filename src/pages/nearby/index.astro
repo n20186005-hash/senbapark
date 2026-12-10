@@ -1,0 +1,33 @@
+---
+import SubpageLayout from '../../layouts/SubpageLayout.astro';
+import { attractions, areas } from '../../data/attractions';
+export const prerender = true;
+const title = '千波公園・千波湖周辺の観光スポット｜水戸の庭園・美術館・史跡';
+const description = '千波湖畔から水戸駅、保和苑、下市、内原へ。水戸の庭園・史跡・寺社・美術館を五つのエリアから探せます。';
+---
+<SubpageLayout title={title} description={description} includeParkSchema={false} breadcrumbs={[{ name: '周辺観光', href: '/nearby/' }]}>
+  <section class="bg-[#17312a] text-white">
+    <div class="container-page py-16 sm:py-20">
+      <h1 class="font-serif text-4xl sm:text-6xl">千波公園周辺の観光</h1>
+      <p class="mt-5 max-w-2xl leading-8 text-white/80">{description}</p>
+      <nav aria-label="エリア" class="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+        {areas.map((area) => <a href={`#${area.id}`} class="underline underline-offset-4">{area.name}</a>)}
+      </nav>
+    </div>
+  </section>
+  {areas.map((area) => (
+    <section id={area.id} class="section-shell">
+      <div class="container-page">
+        <h2 class="section-title">{area.name}</h2>
+        <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {attractions.filter((place) => place.area === area.key).map((place) => (
+            <a href={`/nearby/${place.slug}/`} class="surface block overflow-hidden hover:shadow-xl">
+              <img src={place.image} alt={place.name} class="aspect-[16/9] w-full object-cover" width="800" height="450" loading="lazy" />
+              <div class="p-5"><h3 class="font-serif text-2xl">{place.name}</h3><p class="mt-2 text-sm text-[#60716a]">{place.body}</p></div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+</SubpageLayout>
