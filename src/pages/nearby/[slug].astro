@@ -2,6 +2,7 @@
 import SubpageLayout from '../../layouts/SubpageLayout.astro';
 import FaqList from '../../components/FaqList.astro';
 import { attractionGuides } from '../../data/attraction-guides';
+import { attractionVisits, lodgingByArea, visitHours } from '../../data/attraction-visits';
 import { attractions, areas, type Attraction } from '../../data/attractions';
 
 export const prerender = true;
@@ -11,12 +12,19 @@ export function getStaticPaths() {
 interface Props { place: Attraction }
 const { place } = Astro.props;
 const guide = attractionGuides[place.slug];
-if (!guide) throw new Error(`Missing attraction guide: ${place.slug}`);
+const visit = attractionVisits[place.slug];
+if (!guide || !visit) throw new Error(`Missing attraction guide: ${place.slug}`);
 const management = guide.management ?? (place.operator && { role: '管理・運営', ...place.operator });
 if (!management) throw new Error(`Missing attraction management information: ${place.slug}`);
-const hours = place.slug === 'nakazakikejutaku' ? '見学条件は水戸市歴史文化財課へ事前にご相談ください。' : place.hours;
-const fee = place.slug === 'nakazakikejutaku' ? '' : place.fee;
+const opening = visitHours[place.slug];
+const hours = opening?.text ?? place.hours;
+const fee = place.slug === 'nakazakikejutaku'
+  ? '個人所有の住宅です。見学の条件は市の文化財担当窓口へご相談ください。'
+  : place.slug === 'tokiwajinja'
+    ? '境内の参拝は無料。義烈館は別の入館案内をご覧ください。'
+    : place.fee;
 const area = areas.find((item) => item.key === place.area)!;
+const lodging = lodgingByArea[place.area];
 const title = `${place.name}の見どころ・アクセス｜千波公園周辺観光`;
 const path = `/nearby/${place.slug}/`;
 const mapUrl = new URL('https://www.google.com/maps/search/');
@@ -25,14 +33,17 @@ const [intro, ...details] = place.body.split('。').filter(Boolean);
 const overview = details.map((detail) => `${detail}。`).join('');
 const related = attractions.find((item) => item.name === place.next || item.name.endsWith(place.next));
 const nextPath = related ? `/nearby/${related.slug}/` : place.next === '千波湖' ? '/' : null;
+const moreGuides = attractions.filter((item) =>
+  item.area === place.area && item.slug !== place.slug && item.slug !== related?.slug
+).slice(0, 3);
 const faq = [
   { question: `${place.name}へはどう行きますか？`, answer: place.access },
+  { question: '見学にはどのくらい時間をとればよいですか？', answer: visit.duration },
+  { question: '着いたらどこを目印にしますか？', answer: visit.arrival },
   ...guide.faq,
   { question: '写真を撮るならどこから？', answer: place.photoTip },
   { question: '次にどこへ行けますか？', answer: `${place.next}と組み合わせて巡れます。` },
-  ...(hours || fee
-    ? [{ question: '利用時間や入場料は？', answer: [hours, fee].filter(Boolean).join('　') }]
-    : [{ question: '公開日や利用条件はどこで確認できますか？', answer: '基本情報の施設案内から、現地の最新案内をご覧ください。' }]),
+  { question: '見学時間や入場料は？', answer: [hours, fee].filter(Boolean).join('　') },
 ];
 const schema = {
   '@context': 'https://schema.org',
@@ -54,9 +65,12 @@ const schema = {
       <div>
         <a href={`/nearby/#${area.id}`} class="section-kicker !text-[#bcd3c8] underline underline-offset-4">{area.name}</a>
         <h1 class="mt-4 font-serif text-4xl sm:text-6xl">{place.name}</h1>
-        <p class="mt-5 leading-8 text-white/80">{intro}。</p>
-        {hours && <p class="mt-3 text-sm text-white/80">{hours}</p>}
-        <a href={mapUrl.href} class="mt-5 inline-block font-bold underline underline-offset-4">{place.name}の地図・クチコミ ↗</a>
+        <p class="mt-5 text-lg leading-8 text-white/90">{visit.tagline}</p>
+        <p class="mt-3 text-sm text-white/80">{place.hours || hours}</p>
+        <div class="mt-5 flex flex-wrap gap-x-5 gap-y-3 font-bold">
+          <a href={mapUrl.href} class="underline underline-offset-4">{place.name}の地図 ↗</a>
+          <a href="#reviews" class="underline underline-offset-4">評価・クチコミ</a>
+        </div>
       </div>
       <figure>
         <img src={place.image} alt={place.name} width="800" height="600" fetchpriority="high" class="aspect-[4/3] w-full rounded-3xl object-cover" />
@@ -65,25 +79,69 @@ const schema = {
     </div>
   </section>
   <section class="section-shell bg-[#e9f0ea]">
-    <div class="container-page">
-      <article class="surface max-w-4xl p-6 sm:p-9">
-        <h2 class="section-title">{place.name}について</h2>
+    <div class="container-page grid gap-8 lg:grid-cols-2">
+      <div>
+        <h2 class="section-title">{place.name}を訪ねる</h2>
+        <p class="mt-4 leading-8">{intro}。{overview}</p>
+        <h3 class="mt-6 font-serif text-2xl">訪問のヒント</h3>
+        <p class="mt-3 leading-7">{guide.advice}</p>
+        <h3 class="mt-6 font-serif text-2xl">景色・建物の特徴</h3>
+        <p class="mt-3 leading-7">{guide.observation}</p>
+      </div>
+      <article class="surface p-6 sm:p-9">
+        <h2 class="font-serif text-3xl">{place.name}について</h2>
         <p class="mt-4"><strong>{management.role}</strong>　<a href={management.url} class="underline underline-offset-4">{management.name}</a></p>
-        <p class="mt-4 leading-8">{guide.history}</p>
-        <p class="mt-3 leading-8">{overview}</p>
+        <a href={place.source} class="mt-4 inline-block underline underline-offset-4">施設の紹介と最新の案内 ↗</a>
       </article>
     </div>
   </section>
+
   <section class="section-shell">
-    <div class="container-page grid gap-8 lg:grid-cols-[1.2fr_1fr]">
+    <div class="container-page grid gap-8 lg:grid-cols-2">
+      <div class="surface p-6 sm:p-8">
+        <h2 class="font-serif text-2xl">基本情報</h2>
+        <table class="mt-4 w-full text-left text-sm">
+          <tbody class="divide-y divide-[#17312a]/10">
+            <tr><th scope="row" class="w-28 py-3 pr-4 align-top">名称</th><td class="py-3">{place.name}</td></tr>
+            <tr><th scope="row" class="py-3 pr-4 align-top">種別</th><td class="py-3">{visit.category}</td></tr>
+            <tr><th scope="row" class="py-3 pr-4 align-top">所在地</th><td class="py-3">茨城県{place.address}</td></tr>
+            <tr><th scope="row" class="py-3 pr-4 align-top">所要時間の目安</th><td class="py-3">{visit.duration}</td></tr>
+            <tr><th scope="row" class="py-3 pr-4 align-top">{management.role}</th><td class="py-3"><a href={management.url} class="underline underline-offset-4">{management.name}</a></td></tr>
+            <tr><th scope="row" class="py-3 pr-4 align-top">施設案内</th><td class="py-3"><a href={place.source} class="underline underline-offset-4">水戸観光コンベンション協会 ↗</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="space-y-7">
+        <div>
+          <h2 id="opening-hours" class="font-serif text-2xl">開館・利用時間</h2>
+          <p class="mt-3 leading-7">{hours}</p>
+          {opening?.source && <a href={opening.source} class="mt-2 inline-block text-sm underline underline-offset-4">利用案内を読む ↗</a>}
+        </div>
+        <div>
+          <h2 class="font-serif text-2xl">入場料・見学費用</h2>
+          <p class="mt-3 leading-7">{fee}</p>
+        </div>
+        <div>
+          <h2 class="font-serif text-2xl">交通・入口</h2>
+          <p class="mt-3 leading-7">{place.access}</p>
+          <p class="mt-3 leading-7">{visit.arrival}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-shell bg-[#e9f0ea]">
+    <div class="container-page grid gap-8 lg:grid-cols-2">
       <div>
-        <h2 class="section-title">見どころと歩き方</h2>
-        <p class="mt-4 leading-8">{guide.observation}</p>
-        <h3 class="mt-7 font-serif text-2xl">見学ルート</h3>
+        <h2 class="section-title">歴史・建築と見学ルート</h2>
+        <p class="mt-4 leading-8">{guide.history}</p>
+        <h3 class="mt-7 font-serif text-2xl">見学の順番</h3>
         <ol class="mt-4 list-decimal space-y-3 pl-6 leading-7">{guide.route.map((step) => <li>{step}</li>)}</ol>
-        <h3 class="mt-7 font-serif text-2xl">訪問のヒント</h3>
-        <p class="mt-3 leading-7">{guide.advice}</p>
-        <h3 class="mt-7 font-serif text-2xl">写真を撮るなら</h3>
+        <h3 class="mt-7 font-serif text-2xl">見学時の注意</h3>
+        <p class="mt-3 leading-7">{visit.visitorNote}</p>
+      </div>
+      <div>
+        <h2 class="font-serif text-2xl">写真を撮るなら</h2>
         <p class="mt-3 leading-7">{place.photoTip}</p>
         {guide.extraPhoto && (
           <figure class="mt-5">
@@ -92,23 +150,42 @@ const schema = {
           </figure>
         )}
       </div>
-      <div class="surface h-fit p-6 sm:p-8">
-        <h2 class="font-serif text-2xl">基本情報</h2>
-        <dl class="mt-4 space-y-4">
-          <div><dt class="font-bold">所在地</dt><dd>{place.address}</dd></div>
-          {hours && <div><dt class="font-bold">開館・利用時間</dt><dd>{hours}</dd></div>}
-          {fee && <div><dt class="font-bold">入場料</dt><dd>{fee}</dd></div>}
-          <div><dt class="font-bold">交通・入口</dt><dd>{place.access}</dd></div>
-          <div><dt class="font-bold">施設案内</dt><dd><a href={place.source} class="underline underline-offset-4">水戸観光コンベンション協会 ↗</a></dd></div>
-        </dl>
+    </div>
+  </section>
+
+  <section class="section-shell">
+    <div class="container-page grid gap-8 lg:grid-cols-[.7fr_1.3fr]">
+      <div>
+        <h2 class="font-serif text-2xl">宿泊の拠点</h2>
+        <p class="mt-3 leading-7">{lodging}</p>
+      </div>
+      <div><h2 class="mb-4 font-serif text-2xl">よくある質問</h2><FaqList items={faq} /></div>
+    </div>
+  </section>
+
+  <section id="reviews" class="section-shell bg-[#f0ebe3]">
+    <div class="container-page grid gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="font-serif text-2xl">評価・クチコミ</h2>
+        <p class="mt-3 leading-7">星の平均評価と投稿件数は、{place.name}の Google マップ掲載情報でご覧いただけます。</p>
+        <a href={mapUrl.href} class="mt-4 inline-block font-bold underline underline-offset-4">{place.name}の評価とクチコミを見る ↗</a>
+      </div>
+      <div>
+        <h2 class="font-serif text-2xl">住所と地図</h2>
+        <address class="mt-3 not-italic">茨城県{place.address}</address>
         <a class="btn-secondary mt-4" href={mapUrl.href}>{place.name}への道順を Google マップで見る ↗</a>
       </div>
     </div>
   </section>
-  <section class="section-shell bg-[#e9f0ea]">
-    <div class="container-page grid gap-8 lg:grid-cols-[.7fr_1.3fr]">
-      <div><h2 class="section-title">次に立ち寄るなら</h2>{nextPath ? <a href={nextPath} class="mt-4 block underline">{place.next}</a> : <p class="mt-4">{place.next}</p>}<a href="/nearby/" class="mt-4 block underline">周辺観光スポット一覧</a></div>
-      <div><h2 class="mb-4 font-serif text-2xl">よくある質問</h2><FaqList items={faq} /></div>
+
+  <section class="section-shell">
+    <div class="container-page">
+      <h2 class="font-serif text-2xl">次に立ち寄るなら</h2>
+      <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+        <li>{nextPath ? <a href={nextPath} class="underline underline-offset-4">{place.next}</a> : place.next}</li>
+        {moreGuides.map((item) => <li><a href={`/nearby/${item.slug}/`} class="underline underline-offset-4">{item.name}</a></li>)}
+      </ul>
+      <a href="/nearby/" class="btn-secondary mt-5">周辺観光スポット一覧</a>
     </div>
   </section>
 </SubpageLayout>
