@@ -120,6 +120,32 @@ const schema = {
         <div>
           <h2 class="font-serif text-2xl">入場料・見学費用</h2>
           <p class="mt-3 leading-7">{fee}</p>
+          {place.slug === 'kairakuen' && (
+            <section class="surface mt-4 p-4 sm:p-5" aria-labelledby="kairakuen-ticket-heading">
+              <h3 id="kairakuen-ticket-heading" class="font-serif text-xl">偕楽園本園の通常入園券</h3>
+              <p class="mt-2 text-sm leading-6">
+                梅まつり期間を除き、本園は開門から午前9時まで入園無料です。茨城県内の住所を証明する書類の原本を提示できる県民も、通常期は無料です。
+                <a href="https://ibaraki-kairakuen.jp/guide/" class="underline underline-offset-4">偕楽園公式の入園案内</a>で条件をご確認ください。
+              </p>
+              <p class="mt-2 text-sm leading-6">
+                Klookの通常入園券は、2027年2月11日〜3月22日の梅まつり期間中は利用できません。
+                <a href="/walking-course/" class="underline underline-offset-4">千波湖畔の散策コース</a>はチケットなしで楽しめます。
+              </p>
+              <a
+                href="https://affiliate.klook.com/redirect?aid=151274&aff_adid=1723944&k_site=https%3A%2F%2Fwww.klook.com%2Factivity%2F152588-kairakuen-main-garden-admission-ticket-ibaraki%2F"
+                rel="sponsored"
+                aria-describedby="kairakuen-ticket-disclosure"
+                class="btn-primary kairakuen-ticket-button mt-4 w-full text-center text-lg leading-snug sm:w-auto sm:min-w-72"
+              >Klookで通常入園券の料金を見る</a>
+              <p id="kairakuen-ticket-disclosure" class="mt-2 text-sm leading-6">
+                広告・アフィリエイトリンク。このリンクから予約すると、当サイトが手数料を受け取る場合があります。
+              </p>
+              <p class="mt-1 text-sm leading-6">
+                リンク先では、KlookがIPアドレス、ブラウザーや端末の情報、予約の計測に使うCookieなどを取り扱う場合があります。詳しくは<a href="https://www.klook.com/ja/policy/" class="underline underline-offset-4">Klookのプライバシーポリシー</a>をご覧ください。
+                予約・支払いはKlookで行います。購入前に、支払い方法とキャンセル条件をご確認ください。
+              </p>
+            </section>
+          )}
         </div>
         <div>
           <h2 class="font-serif text-2xl">交通・入口</h2>
@@ -189,3 +215,9 @@ const schema = {
     </div>
   </section>
 </SubpageLayout>
+
+<style>
+  .btn-primary.kairakuen-ticket-button {
+    min-height: 64px;
+  }
+</style>
