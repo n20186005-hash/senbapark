@@ -1,0 +1,208 @@
+---
+import SubpageLayout from '../../layouts/SubpageLayout.astro';
+import FaqList from '../../components/FaqList.astro';
+import { routes, faq } from '../../data/travel-map';
+
+export const prerender = true;
+
+const title = '千波湖・水戸の観光マップ｜徒歩・バス・車で巡る5コース';
+const description = '水戸駅から千波湖へ。城跡、自然観察、湖畔、親子、里山の5コースを地図で比較。所要時間や移動手段、入館・休館情報を確認して、半日のお出かけを計画しましょう。';
+const heading = '千波湖から広がる 水戸の5つの観光コース';
+const breadcrumbs = [{ name: '水戸の観光マップ', href: '/travel-map/' }];
+---
+
+<SubpageLayout title={title} description={description} breadcrumbs={breadcrumbs} includeParkSchema={false}>
+  <section class="section-shell bg-[#e8f1eb]">
+    <div class="container-page guide">
+      <h1 class="section-title">{heading}</h1>
+      <p class="section-lead mt-5">水戸駅の北口は城下町へ、南口は千波湖へ。湖の西岸には子どもと立ち寄れる広場があり、市の西郊へ足を延ばせば池や里山が見つかります。使える時間と交通手段でコースを選び、見たい場所の開館時刻から逆算しましょう。</p>
+      <nav class="course-nav" aria-label="テーマからコースを選ぶ">
+        {routes.map((route) => (
+          <a href={`#${route.id}`}><strong>{route.label}　{route.theme}</strong><span>{route.duration}</span></a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  <section class="section-shell" aria-labelledby="map-title">
+    <div class="container-page guide">
+      <h2 id="map-title" class="section-title">コースの位置関係</h2>
+      <p class="mt-4">番号は下の地点一覧と同じです。点線は訪問順を示す模式図です。実際の移動は公道や開放中の園路を利用してください。</p>
+      <div class="map-grid">
+        <figure>
+          <figcaption>水戸駅・千波湖周辺</figcaption>
+          <svg viewBox="0 0 260 242" width="260" height="242" role="img" aria-labelledby="central-title central-desc">
+            <title id="central-title">水戸駅と千波湖周辺の模式図</title>
+            <desc id="central-desc">水戸駅の北側にA歴史・文化、駅の南西側にC湖畔・水景、西岸から丘へD親子。各地点の正式名と順番は図の下にあります。</desc>
+            <rect width="260" height="242" rx="14" class="map-paper"/>
+            <path d="M16 148Q43 126 83 133T152 127Q181 116 216 124" class="river"/>
+            <path d="M57 159C80 146 104 155 119 162C148 161 173 160 177 176C180 194 143 207 132 196C115 184 101 197 76 194C52 191 44 174 57 159Z" class="water"/>
+            <text x="114" y="181" class="landmark" text-anchor="middle">千波湖</text>
+            <path d="M247 44V21m-5 6 5-7 5 7" class="north"/><text x="226" y="35" class="landmark">北</text>
+            <circle cx="211" cy="107" r="4" class="station"/><text x="202" y="112" class="landmark" text-anchor="end">水戸駅</text>
+            <polyline points="173,85 183,49 222,49" class="track history"/>
+            <g class="marker history">
+              <circle cx="173" cy="85" r="14"/><circle cx="183" cy="49" r="14"/><circle cx="222" cy="49" r="14"/>
+              <text x="173" y="85">A1</text><text x="183" y="49">A2</text><text x="222" y="49">A3</text>
+            </g>
+            <polyline points="184,150 181,204 128,220 78,202 49,164" class="track lake"/>
+            <g class="marker lake">
+              <circle cx="184" cy="150" r="14"/><circle cx="181" cy="204" r="14"/><circle cx="49" cy="164" r="14"/>
+              <text x="184" y="150">C1</text><text x="181" y="204">C2</text><text x="49" y="164">C3</text>
+            </g>
+            <polyline points="67,194 38,198 21,224" class="track family"/>
+            <g class="marker family">
+              <circle cx="67" cy="194" r="14"/><circle cx="38" cy="198" r="14"/><circle cx="21" cy="224" r="14"/>
+              <text x="67" y="194">D1</text><text x="38" y="198">D2</text><text x="21" y="224">D3</text>
+            </g>
+          </svg>
+        </figure>
+
+        <figure>
+          <figcaption>水戸西郊・内原</figcaption>
+          <svg viewBox="0 0 260 242" width="260" height="242" role="img" aria-labelledby="west-title west-desc">
+            <title id="west-title">赤塚・内原方面の模式図</title>
+            <desc id="west-desc">赤塚駅の北西側にB自然観察、内原駅の北側から駅の南側へE里山・郊外。各地点の正式名と順番は図の下にあります。</desc>
+            <rect width="260" height="242" rx="14" class="map-paper"/>
+            <path d="M8 205 96 167 215 135 260 150" class="rail"/>
+            <path d="M247 44V21m-5 6 5-7 5 7" class="north"/><text x="226" y="35" class="landmark">北</text>
+            <circle cx="58" cy="184" r="4" class="station"/><text x="68" y="185" class="landmark">内原駅</text>
+            <circle cx="213" cy="136" r="4" class="station"/><text x="213" y="161" class="landmark" text-anchor="middle">赤塚駅</text>
+            <path d="M179 88q12-10 27-3t-11 13q-14 1-16-10ZM151 67q4-10 12-8t5 11q-12 6-17-3Z" class="water"/>
+            <polyline points="185,106 158,82 120,39" class="track nature"/>
+            <g class="marker nature">
+              <circle cx="185" cy="106" r="14"/><circle cx="158" cy="82" r="14"/><circle cx="120" cy="39" r="14"/>
+              <text x="185" y="106">B1</text><text x="158" y="82">B2</text><text x="120" y="39">B3</text>
+            </g>
+            <polyline points="40,110 71,92 46,145 47,218" class="track countryside"/>
+            <g class="marker countryside">
+              <circle cx="40" cy="110" r="14"/><circle cx="71" cy="92" r="14"/><circle cx="47" cy="218" r="14"/>
+              <text x="40" y="110">E1</text><text x="71" y="92">E2</text><text x="47" y="218">E3</text>
+            </g>
+          </svg>
+        </figure>
+      </div>
+
+      <nav class="map-index" aria-label="地図の地点一覧">
+        {routes.map((route) => (
+          <section aria-labelledby={`index-${route.id}`}>
+            <h3 class={`legend ${route.id}`} id={`index-${route.id}`}>{route.label}　{route.theme}</h3>
+            <ol>
+              {route.stops.map((stop, index) => (
+                <li><a href={`#stop-${route.id}-${index + 1}`}>{route.label}{index + 1}　{stop.name}</a></li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  {routes.map((route) => (
+    <section class="route-section section-shell" id={route.id} aria-labelledby={`heading-${route.id}`}>
+      <div class="container-page guide">
+        <h2 class="section-title" id={`heading-${route.id}`}>{route.label}　{route.theme}コース</h2>
+        <p class="mt-4"><strong>{route.duration}</strong>　{route.span}</p>
+        <p class="mt-4">{route.summary}</p>
+        <ol class="stops">
+          {route.stops.map((stop, index) => (
+            <li id={`stop-${route.id}-${index + 1}`}>
+              <h3>{route.label}{index + 1}　{stop.name}</h3>
+              <p>{stop.detail}</p>
+              <dl>
+                <dt>滞在・時間帯</dt><dd>{stop.stay}</dd>
+                <dt>ひとつ前から</dt><dd>{stop.access}</dd>
+                <dt>入場・利用</dt><dd>{stop.admission}</dd>
+              </dl>
+              <div class="stop-links">
+                {stop.guide && <a href={stop.guide}>関連ガイド<span class="sr-only">（{stop.name}）</span></a>}
+                {stop.official && <a href={stop.official}>公式案内<span class="sr-only">（{stop.name}）</span></a>}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="route-note">{route.plan}</p>
+      </div>
+    </section>
+  ))}
+
+  <section class="section-shell" aria-labelledby="tips">
+    <div class="container-page guide">
+      <h2 class="section-title" id="tips">出発前に確認すること</h2>
+      <ul class="tips">
+        <li>梅の時期や桜の休日は朝の便が便利です。昼前に到着する日は、先に開館時間が決まっている施設に寄り、混む湖畔は午後早めに。<a href="/sakura/">桜の見どころ</a></li>
+        <li>観覧券や日時指定は行く展覧会の公式案内で確認。西郊のタクシーは帰りの時刻と乗車場所まで出発前に決めておきます。</li>
+        <li>バスの行先と最終便を確認し、車なら各駐車場の料金・利用日を見比べます。支払い方法は窓口や運行会社ごとに確認し、少額の現金も用意。<a href="/access/">アクセス</a>・<a href="/parking/">駐車場</a>・<a href="https://timetables.jreast.co.jp/timetable/list0247.html">JR内原駅の時刻表</a></li>
+        <li>湖や池は岸から楽しみ、遊泳や水際への立ち入りは避けます。水鳥に餌を与えず、釣りは水戸市の指定区域の案内に従います。落雷・強風時は水辺や林を離れます。<a href="https://www.city.mito.lg.jp/site/senbako/4710.html">千波湖の利用案内</a>・<a href="https://www.city.mito.lg.jp/site/park/30044.html">水戸市の野生動物への注意</a></li>
+        <li>海外からの旅行では、入国条件と保険を出発前に確認し、旅程・宿の連絡先・帰りの時刻表を端末に保存しておくと便利です。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-shell bg-[#e8f1eb]" aria-labelledby="questions">
+    <div class="container-page guide">
+      <h2 class="section-title mb-6" id="questions">よくある質問</h2>
+      <FaqList items={faq} />
+    </div>
+  </section>
+</SubpageLayout>
+
+<style>
+  .guide { max-width: 58rem; }
+  .course-nav, .map-grid, .map-index { display: grid; gap: 1rem; margin-top: 1.5rem; }
+  .course-nav { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+  .course-nav a {
+    display: grid;
+    align-content: center;
+    gap: .25rem;
+    min-height: 3rem;
+    border: 1px solid #879e92;
+    border-radius: .75rem;
+    padding: .65rem .9rem;
+    background: #fff;
+  }
+  .course-nav a:hover { background: #f4f7ed; }
+  .course-nav span { font-size: .9375rem; }
+  .map-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  figure { margin: 0; }
+  figcaption { margin-bottom: .5rem; font-size: 1rem; font-weight: 700; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { font-family: system-ui, sans-serif; font-size: 15px; font-weight: 700; }
+  .map-paper { fill: #edf3e8; }
+  .water { fill: #b8dce4; stroke: #6c9aaa; stroke-width: 1.3; }
+  .river, .rail, .north { fill: none; }
+  .river { stroke: #7ca8b5; stroke-width: 2.5; }
+  .rail { stroke: #737d76; stroke-width: 2; stroke-dasharray: 2 3; }
+  .north { stroke: #243d34; stroke-width: 2; }
+  .landmark, .station { fill: #203b32; }
+  .history { --line: #842e43; }
+  .nature { --line: #38634b; }
+  .lake { --line: #145873; }
+  .family { --line: #8b4910; }
+  .countryside { --line: #61458e; }
+  .track { fill: none; stroke: var(--line); stroke-width: 3.3; stroke-dasharray: 6 4; stroke-linejoin: round; }
+  .marker circle { fill: var(--line); stroke: #fff; stroke-width: 1.25; }
+  .marker text { fill: #fff; text-anchor: middle; dominant-baseline: central; }
+  .map-index { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .map-index section { border: 1px solid #a8b7ad; border-radius: .75rem; padding: .9rem .95rem; }
+  .map-index ol { margin-top: .35rem; }
+  .map-index a, .stop-links a, .tips a { color: #1a5144; text-decoration: underline; text-underline-offset: .18em; }
+  .map-index a { display: flex; align-items: center; min-height: 2.75rem; font-size: 1rem; }
+  .legend { border-inline-start: .25rem solid var(--line); padding-inline-start: .55rem; font-size: 1rem; font-weight: 750; }
+  .route-section { border-top: 1px solid #cad6ce; }
+  .route-section, .stops li { scroll-margin-top: 6rem; }
+  .stops { display: grid; gap: 1rem; margin-top: 1.75rem; }
+  .stops li { border-radius: .9rem; border: 1px solid #bbc9c0; padding: 1.15rem; background: #fff; }
+  .stops h3 { margin-bottom: .65rem; font-size: 1.15rem; font-weight: 750; }
+  .stops dl { display: grid; gap: .35rem .8rem; margin-block: .8rem; }
+  .stops dt { font-weight: 700; }
+  .stop-links { display: flex; flex-wrap: wrap; gap: .25rem 1.15rem; }
+  .stop-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .route-note { margin-top: 1rem; padding: .9rem 1rem; border-inline-start: .25rem solid #517264; background: #edf4ed; }
+  .tips { list-style: disc; padding-inline-start: 1.4rem; margin-top: 1rem; }
+  .tips li + li { margin-top: .85rem; }
+  .guide :is(a, summary):focus-visible { outline: .15rem solid #1a5144; outline-offset: .18rem; border-radius: .18rem; }
+  @media (min-width: 36rem) {
+    .stops dl { grid-template-columns: max-content 1fr; }
+  }
+</style>

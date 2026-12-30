@@ -70,6 +70,42 @@ const textExtensions = new Set(['.astro', '.css', '.js', '.json', '.jsonc', '.md
 const externalScripts = [];
 const configuredDomainOccurrences = [];
 
+const verifiedAdSenseLayouts = new Set([
+  'src/layouts/BaseLayout.astro',
+  'src/layouts/SubpageLayout.astro',
+]);
+const inertAdSenseHead = [
+  '<!doctype html>',
+  '<html lang="ja">',
+  '  <head>',
+  '    <meta name="google-adsense-account" content="ca-pub-9279583389810634" />',
+  '    <template data-adsense-disabled><' + 'script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9279583389810634" crossorigin="anonymous"></script></template>',
+  '',
+].join('\n');
+
+function collectExternalScripts(file, source) {
+  if (verifiedAdSenseLayouts.has(file)) {
+    source = source.replace(/\r\n/g, '\n');
+    const headStart = source.match(/^---\n[\s\S]*?\n---\n/)?.[0].length;
+    // In these layouts, this literal template starts inside the document head.
+    // The browser keeps its contents inert. Every other script remains subject to the audit.
+    if (headStart !== undefined && source.startsWith(inertAdSenseHead, headStart)) {
+      source = source.slice(0, headStart) + source.slice(headStart + inertAdSenseHead.length);
+    } else {
+      fail('Expected the existing inert AdSense template at the start of the head in ' + file + '.');
+    }
+  }
+
+  const scriptTags = /<script(?=[\s/>])(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi;
+  const attributes = /[\s/]+([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+)))?/g;
+  for (const [tag] of source.matchAll(scriptTags)) {
+    for (const [, name, doubleQuoted, singleQuoted, unquoted] of tag.matchAll(attributes)) {
+      if (name.toLowerCase() !== 'src') continue;
+      externalScripts.push({ file, src: doubleQuoted ?? singleQuoted ?? unquoted ?? '' });
+    }
+  }
+}
+
 async function walk(directory) {
   for (const entry of await readdir(directory)) {
     if (ignoredDirectories.has(entry)) continue;
@@ -85,9 +121,7 @@ async function walk(directory) {
     for (const [label, pattern] of forbidden) {
       if (pattern.test(text)) fail(`${label} found in ${rel}`);
     }
-    for (const match of text.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)) {
-      externalScripts.push({ file: rel, src: match[1] });
-    }
+    collectExternalScripts(rel, text);
     if (configuredSite) {
       const host = new URL(configuredSite).host;
       if (text.includes(host)) configuredDomainOccurrences.push(rel);
